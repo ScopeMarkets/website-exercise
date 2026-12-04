@@ -1,6 +1,6 @@
 # Trade Management Dashboard
 
-We expect this exerise will take you between 2 and 3 hours. 
+We expect this exercise will take you between 2 and 3 hours. 
 
 ## The exercise:
 
