@@ -1,0 +1,7 @@
+[*.cs]
+# CA1707: test names follow the Method_Scenario_ExpectedResult convention, where underscores
+# separate the parts. Test methods are not public API, which is what CA1707 protects.
+dotnet_diagnostic.CA1707.severity = none
+
+# CS1591: test classes are public only for the test runner; their names describe them.
+dotnet_diagnostic.CS1591.severity = none

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Implementations of Application ports (storage). -->
+  <ItemGroup>
+    <ProjectReference Include="..\TradeApi.Application\TradeApi.Application.csproj" />
+  </ItemGroup>
+
+</Project>
