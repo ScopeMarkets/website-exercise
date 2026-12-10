@@ -106,3 +106,50 @@ label {
 .badge.closed {
   background: #e6e8eb;
 }
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.modal {
+  width: min(480px, calc(100% - 36px));
+  border: 1px solid #dce2ea;
+  border-radius: 12px;
+  padding: 20px;
+  color: inherit;
+}
+.modal::backdrop {
+  background: #17233a66;
+}
+.modal h2 {
+  margin-top: 0;
+}
+.form-grid {
+  display: grid;
+  gap: 12px;
+  border: 0;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.field-error {
+  color: #b42318;
+  font-size: 13px;
+}
+[aria-invalid="true"] {
+  border-color: #b42318;
+}
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+button.secondary {
+  background: #e6e8eb;
+  color: #17233a;
+}
