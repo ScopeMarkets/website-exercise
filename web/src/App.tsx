@@ -1,64 +1,57 @@
-import { useEffect, useState } from "react";
-type Trade = {
-  id: string;
-  symbol: string;
-  side: "Buy" | "Sell";
-  quantity: number;
-  price: number;
-  status: "Open" | "Closed";
-  createdAt: string;
-};
+import { useState } from "react";
+import TradeForm from "./TradeForm";
+import TradeList, { PlaceholderList } from "./TradeList";
+import { useTrades } from "./useTrades";
+
 export default function App() {
-  const [trades, setTrades] = useState<Trade[]>([]);
-  const [error, setError] = useState("");
-  useEffect(() => {
-    fetch("http://localhost:5050/api/trades")
-      .then(async (r) => {
-        if (!r.ok) throw new Error("Unable to load trades");
-        return r.json();
-      })
-      .then(setTrades)
-      .catch((e) => setError(String(e)));
-  }, []);
+  const { trades, updatedAt, error, refreshFailed, showPlaceholder, autoRefresh, reload, switchAutoRefresh } =
+    useTrades();
+  const [closeError, setCloseError] = useState("");
+
+  function reloadAfterChange(closeError = "") {
+    setCloseError(closeError);
+    reload();
+  }
+
   return (
     <main>
       <h1>Trade Management</h1>
-      <p>Build a small, production-minded trading dashboard.</p>
-      {error && (
-        <p role="alert" className="error">
-          {error}
-        </p>
-      )}
+      <p>View, create and close trades.</p>
+      <TradeForm onCreated={() => reloadAfterChange()} />
       <section className="panel">
-        <h2>Trades</h2>
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Symbol</th>
-                <th>Side</th>
-                <th>Quantity</th>
-                <th>Price</th>
-                <th>Status</th>
-                <th>Created</th>
-              </tr>
-            </thead>
-            <tbody>
-              {trades.map((t) => (
-                <tr key={t.symbol}>
-                  <td>{t.symbol}</td>
-                  <td>{t.side}</td>
-                  <td>{t.quantity}</td>
-                  <td>{t.price}</td>
-                  <td>{t.status}</td>
-                  <td>{new Date(t.createdAt).toLocaleString()}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="panel-header">
+          <h2>Trades</h2>
+          <div className="refresh">
+            <label className="switch">
+              <input
+                type="checkbox"
+                role="switch"
+                checked={autoRefresh}
+                onChange={(e) => switchAutoRefresh(e.target.checked)}
+              />
+              Auto-refresh
+            </label>
+            {updatedAt && !error && <span>Last updated: {updatedAt.toLocaleString()}</span>}
+          </div>
         </div>
+        {refreshFailed && !error && <p className="warning">Refresh failed. The list may be out of date.</p>}
+        {error && (
+          <div role="alert" className="error row">
+            <span>{error}</span>
+            <button onClick={() => reloadAfterChange()}>Try again</button>
+          </div>
+        )}
+        {closeError && !error && (
+          <p role="alert" className="error">
+            {closeError}
+          </p>
+        )}
+        {showPlaceholder && <PlaceholderList rows={trades?.length || 5} />}
+        {!showPlaceholder && trades?.length === 0 && <p className="empty">No trades yet.</p>}
+        {!showPlaceholder && trades && trades.length > 0 && (
+          <TradeList trades={trades} onCloseFinished={reloadAfterChange} />
+        )}
       </section>
-      {/* TODO: Add create-trade form, close action, validation, loading/error states. */}
     </main>
   );
 }
